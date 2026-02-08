@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes">
+    <title>SKR Quad v13.0 Ultimate Master FINAL LOCKED</title>
+    <style>
+        /* --- [ORIGINAL CSS - VERBATIM LOCK] --- */
+        #licenseOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #001f3f; z-index: 20000; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #FFD700; font-family: 'Segoe UI', sans-serif; text-align: center; }
+        .lic-box { background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px; border: 2px solid #FFD700; width: 85%; max-width: 350px; backdrop-filter: blur(10px); }
+        .lic-input { width: 90%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; text-align: center; font-weight: bold; font-size: 16px; }
+        .lic-btn { width: 100%; padding: 12px; background: #FFD700; color: #000; border: none; border-radius: 8px; font-weight: 900; cursor: pointer; margin-top: 10px; font-size: 14px; }
+        .hidden { display: none !important; }
+        #exportModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffffff; z-index: 30000; flex-direction: column; overflow-y: auto; }
+        #loader { position: fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#001f3f; color:#FFD700; padding:20px; border-radius:12px; z-index: 35000; display:none; border:2px solid #FFD700; font-weight: bold; }
+
+        :root { --primary: #020617; --accent: #2563eb; --bg: #f8fafc; --gold: #ffd700; --red: #dc2626; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); margin: 0; padding: 0; color: #334155; }
+        .container { max-width: 100%; margin: 0 auto; background: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        .header { 
+            background: linear-gradient(180deg, #020617 0%, #1e3a8a 100%); 
+            color: white; padding: 12px 10px; text-align: center; 
+            border-bottom: 5px solid #b8860b; border-top: 2px solid #b8860b;
+        }
+        .main-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; color: #ffd700; text-shadow: 2px 2px 4px #000; outline: none; }
+        .sub-title { display: block; font-size: 13px; font-weight: 700; color: #ffffff; margin-top: 2px; outline: none; }
+        .regd-info { display: block; font-size: 10px; font-weight: bold; color: #ffd700; margin-top: 6px; letter-spacing: 0.5px; outline: none; }
+
+        .road-bar { background: #e2e8f0; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; border-bottom: 2px solid #cbd5e1; }
+        .flip-btn { background: #1e293b; color: white; border: 2px solid #ffd700; padding: 10px 20px; border-radius: 50px; font-size: 11px; font-weight: bold; cursor: pointer; }
+        .r-btn { background: #1e293b; color: white; border: none; padding: 10px 15px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+        .input-panel { padding: 15px; background: #fff; border-bottom: 2px solid #e2e8f0; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        input { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: 700; text-align: center; color: #0f172a; box-sizing: border-box;}
+        .diag-wrapper { background: #f0f9ff; border: 1px solid #bae6fd; padding: 10px; border-radius: 8px; margin-top: 5px; }
+        .switch-row { display: flex; gap: 5px; margin-bottom: 5px; }
+        .d-btn { flex: 1; padding: 10px; font-size: 10px; font-weight: 700; cursor: pointer; border: 1px solid #bae6fd; background: white; color: #0369a1; border-radius: 4px; text-align: center; }
+        .d-btn.active { background: #0369a1; color: white; }
+        .special-panel { display: none; background: #fff7ed; padding: 12px; border-radius: 8px; border: 1px solid #fdba74; margin-top: 10px; }
+        .corner-sel { width: 100%; padding: 10px; border-radius: 6px; font-weight: bold; margin-bottom: 10px; border: 1px solid #f97316; }
+        .input-mode-btn { background: #fffbeb; border: 2px dashed #f59e0b; padding: 12px; border-radius: 8px; text-align: center; cursor: pointer; color: #b45309; font-weight: 800; margin-top: 10px; }
+        .controls { padding: 15px; background: #f1f5f9; }
+        .toggle-group { display: flex; gap: 5px; margin-bottom: 10px; background: #e2e8f0; padding: 4px; border-radius: 8px; }
+        .toggle-btn { flex: 1; padding: 10px; border: none; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 10px; text-align: center; color: #64748b; }
+        .toggle-btn.active { background: var(--primary); color: var(--gold); }
+        .btn-add { background: #10b981; width: 100%; padding: 15px; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; box-shadow: 0 4px 0 #047857; margin-top: 10px; }
+        .btn-clear { background: #ef4444; width: 100%; padding: 12px; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; box-shadow: 0 4px 0 #b91c1c; margin-top: 8px; }
+        .list-container { max-height: 350px; overflow-y: auto; margin-top: 15px; border: 2px solid #e2e8f0; border-radius: 8px; background: white; padding: 8px;}
+        .list-row { border: 1px solid #cbd5e1; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: #fff; }
+        .row-main { display: flex; width: 100%; align-items: center; gap: 8px; }
+        
+        /* --- [UPDATED UI FOR FIX BOXES] --- */
+        .fix-wrapper { display: flex; gap: 8px; width: 100%; margin-top: 8px; }
+        .row-extra { display: none; flex: 1; padding: 8px; border-radius: 6px; position: relative; }
+        .row-extra.show { display: block; }
+        .row-extra-F { background: #eff6ff; border: 1px solid #93c5fd; }
+        .row-extra-F .inp-fix { color: #1e40af; }
+        .row-extra-B { background: #fef2f2; border: 1px solid #fca5a5; }
+        .row-extra-B .inp-fix { color: #991b1b; }
+        .inp-fix { width: 100%; border: none; background: transparent; font-size: 14px; font-weight: 800; text-align: center; margin: 0; outline: none; padding: 5px 0; }
+        .inp-fix::placeholder { opacity: 0.5; font-weight: normal; }
+        .close-fix { position: absolute; top: -6px; right: -6px; background: #64748b; color: white; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; border: 2px solid white; font-size: 10px; }
+
+        .info-bar { background: var(--primary); color: white; padding: 15px; display: flex; flex-wrap: wrap; justify-content: center; font-size: 12px; font-weight: bold; border-top: 3px solid var(--gold); gap: 12px; }
+        .info-item { background: rgba(255,255,255,0.05); padding: 5px 10px; border-radius: 4px; border: 1px solid rgba(255,215,0,0.2); }
+        .val { color: var(--gold); font-size: 15px; margin-left: 5px; }
+        .map-box { background: #fff; border-bottom: 4px solid var(--primary); display: flex; justify-content: center; padding: 15px 0; overflow: hidden; }
+        canvas { width: 95% !important; height: auto !important; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 2px solid #e2e8f0; border-radius: 4px; }
+        .tbl-box { padding: 15px; overflow-x: auto; background: #f8fafc; }
+        .tbl { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; background: white; border-radius: 8px; }
+        th { background: #1e293b; color: var(--gold); padding: 12px; font-size: 10px; text-transform: uppercase; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #334155; }
+    </style>
+</head>
+<body>
+
+<div id="loader">Generating Full Report...</div>
+
+<div id="licenseOverlay">
+    <div class="lic-box" id="loginBox">
+        <h2>SKR GEO-LEGAL</h2>
+        <p>SECURE LOGIN</p>
+        <input type="number" id="userMobile" class="lic-input" placeholder="Enter Mobile Number">
+        <button class="lic-btn" onclick="checkUser()">LOGIN</button>
+    </div>
+    <div class="lic-box hidden" id="otpBox">
+        <h3 style="color:red;">ACTIVATION REQUIRED</h3>
+        <p>Device ID: <span id="deviceIdDisplay" style="color:white; font-weight:bold;"></span></p>
+        <button class="lic-btn" style="background:#25D366; color:white;" onclick="requestOTP(1)">REQUEST (1 MONTH)</button>
+        <button class="lic-btn" style="background:#e67e22; color:white;" onclick="requestOTP(3)">REQUEST (3 MONTHS)</button>
+        <div style="margin:15px 0; border-top:1px solid #555;"></div>
+        <input type="password" id="otpInput" class="lic-input" placeholder="Enter OTP">
+        <button class="lic-btn" onclick="verifyOTP()">ACTIVATE NOW</button>
+    </div>
+    <div class="lic-box hidden" id="adminPanel">
+        <h3 style="color:#00ff00;">MASTER ADMIN</h3>
+        <input type="text" id="clientDeviceId" class="lic-input" placeholder="Client Device ID">
+        <button class="lic-btn" onclick="generateClientOTP()">GENERATE CODE</button>
+        <div id="generatedCodeDisplay" style="font-size:24px; margin-top:10px; color:#00ff00; font-weight:bold;"></div>
+        <button class="lic-btn" style="background:#d32f2f; margin-top:20px;" onclick="logoutMaster()">🔒 LOGOUT & LOCK</button>
+        <button class="lic-btn" style="background:#555; margin-top:10px;" onclick="closeAdmin()">CLOSE</button>
+    </div>
+</div>
+
+<div id="exportModal">
+    <div style="background:#0a0a0a; color:#ffd700; padding:15px; text-align:center; border-bottom:4px solid #ffd700; position:relative;">
+        <h2 id="modalLabelTitle" contenteditable="true" style="margin:0; font-size:18px; outline:none; border:1px dashed rgba(255,215,0,0.3); padding:5px;">FINAL SURVEY REPORT</h2>
+        <button onclick="document.getElementById('exportModal').style.display='none'" style="position:absolute; top:12px; right:15px; background:red; color:white; border:none; border-radius:4px; padding:5px 10px; font-weight:bold;">X</button>
+    </div>
+    <div style="padding:10px; text-align:center;">
+        <img id="captureImg" style="width:100%; border:1px solid #ccc;">
+        <button class="lic-btn" onclick="downloadReportImage()" style="margin:20px auto; width:auto; padding:15px 40px; border-radius:50px; background:#10b981; color:white;">⬇️ SAVE REPORT IMAGE</button>
+    </div>
+</div>
+
+<div class="container">
+    <div id="shareContentWrapper" style="background:#fff;">
+        <div class="header" id="brandHeader" onclick="handleHeaderTap()">
+            <h1 class="main-title" id="tEdit">SKR GEO-LEGAL ASSOCIATES</h1>
+            <span class="sub-title" id="sEdit">(Smart Solutions & Digital Documentation)</span>
+            <span class="regd-info" id="rEdit">ISO 9001:2015 CERTIFIED & GOVT. REGD. MSME</span>
+        </div>
+
+        <div class="road-bar">
+            <button class="flip-btn" id="flipBtn" onclick="flipRoad()">🛣️ ROAD FLIP (BOT)</button>
+            <button class="r-btn" id="shTrigger" onclick="openShareReport()" style="background:#059669; border:1px solid #ffd700;">📸 SHARE REPORT</button>
+        </div>
+
+        <div class="input-panel">
+            <div class="grid-2">
+                <div><label>Side A (Left)</label><input type="number" id="sA" placeholder="0" oninput="drawMain()"></div>
+                <div><label>Side B (Top)</label><input type="number" id="sB" placeholder="0" oninput="drawMain()"></div>
+                <div><label>Side C (Right)</label><input type="number" id="sC" placeholder="0" oninput="drawMain()"></div>
+                <div><label>Side D (Bottom)</label><input type="number" id="sD" placeholder="0" oninput="drawMain()"></div>
+            </div>
+            
+            <div class="diag-wrapper">
+                <div class="switch-row" id="diagSwitch">
+                    <div class="d-btn active" id="diag1" onclick="setDiag(1)">↙ Diag 1 (B-L to T-R)</div>
+                    <div class="d-btn" id="diag2" onclick="setDiag(2)">↖ Diag 2 (T-L to B-R)</div>
+                </div>
+                
+                <div id="lenUI"><input type="number" id="sDiag" placeholder="Diagonal Length" oninput="drawMain()"></div>
+                
+                <div id="triUI" class="special-panel">
+                    <select id="triCorner" class="corner-sel" onchange="drawMain();">
+                        <option value="TL">📐 Top-Left Corner (Join A & B)</option>
+                        <option value="TR">📐 Top-Right Corner (Join B & C)</option>
+                        <option value="BR">📐 Bot-Right Corner (Join C & D)</option>
+                        <option value="BL" selected>📐 Bot-Left Corner (Join D & A)</option>
+                    </select>
+                    <div style="display:flex; gap:5px;">
+                        <input type="number" id="tA" placeholder="a" oninput="drawMain()"><input type="number" id="tB" placeholder="b" oninput="drawMain()"><input type="number" id="tC" placeholder="c" oninput="drawMain()">
+                    </div>
+                </div>
+
+                <div id="degUI" class="special-panel">
+                    <select id="degCorner" class="corner-sel" onchange="drawMain();">
+                        <option value="TL">🔄 Top-Left ∠ (Side A & B)</option>
+                        <option value="TR" selected>🔄 Top-Right ∠ (Side B & C)</option>
+                        <option value="BR">🔄 Bot-Right ∠ (Side C & D)</option>
+                        <option value="BL">🔄 Bot-Left ∠ (Side D & A)</option>
+                    </select>
+                    <input type="number" id="sDeg" placeholder="Enter Degrees" oninput="drawMain()">
+                </div>
+
+                <div class="input-mode-btn" onclick="toggleInputMode()">
+                    <span id="modeText">Input Mode: FULL DIAGONAL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-item">Total:<span class="val" id="vTotal">0</span></div>
+            <div class="info-item">Used:<span class="val" id="vUsed">0</span></div>
+            <div class="info-item">Rem:<span class="val" id="vRem">0</span></div>
+            <div class="info-item">Diag 1:<span class="val" id="vD1">0</span></div>
+            <div class="info-item">Diag 2:<span class="val" id="vD2">0</span></div>
+            <div class="info-item">∠A:<span class="val" id="vAA">0</span></div>
+            <div class="info-item">∠B:<span class="val" id="vAB">0</span></div>
+            <div class="info-item">∠C:<span class="val" id="vAC">0</span></div>
+            <div class="info-item">∠D:<span class="val" id="vAD">0</span></div>
+        </div>
+
+        <div class="map-box"><canvas id="cvs"></canvas></div>
+
+        <div class="tbl-box" id="tableCaptureArea">
+            <table class="tbl" id="tblData">
+                <thead>
+                    <tr><th>Plot</th><th>Area</th><th>W-Top</th><th>W-Bot</th><th>Cut Len</th><th>∠Top</th><th>∠Bot</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="toggle-group">
+            <div class="toggle-btn active" id="mFit" onclick="setMode('fit')">Best Fit</div>
+            <div class="toggle-btn" id="mParallel" onclick="setMode('parallel')">Parallel</div>
+            <div class="toggle-btn" id="mRatio" onclick="setMode('ratio')">Ratio Front</div>
+        </div>
+        <div class="toggle-group">
+            <div class="toggle-btn active" id="dLeft" onclick="setDir('left')">Start Side: A (Left)</div>
+            <div class="toggle-btn" id="dRight" onclick="setDir('right')">Start Side: C (Right)</div>
+        </div>
+        <div class="list-container" id="plotList"></div>
+        <button class="btn-add" onclick="addPlot()">+ Add Sub-Plot</button>
+        <button class="btn-clear" onclick="location.reload()">CLEAR ALL</button>
+    </div>
+</div>
+
+<script>
+    /* --- [SECURITY SYSTEM - VERBATIM LOGIC] --- */
+    const MASTER_NUMBER = "6200263472"; const MASTER_PIN = "30112011"; 
+    let currentUser = localStorage.getItem('skr_user_mobile'); let deviceId = localStorage.getItem('skr_device_id');
+    if(!deviceId) { deviceId = Math.floor(100000 + Math.random() * 900000).toString(); localStorage.setItem('skr_device_id', deviceId); }
+    function getSmartCode(dId, months) { let d = new Date(); let m = d.getMonth() + 1; let y = d.getFullYear(); let f1 = (m * 111) + (y - 2026); let f3 = (m * 222) + (y - 2026) + 99999; return (months == 1) ? (parseInt(dId) + 54321 + f1).toString() : (parseInt(dId) + 54321 + f3).toString(); }
+    (function initSecurity() { document.getElementById('deviceIdDisplay').innerText = deviceId; if (currentUser === MASTER_NUMBER) { unlockApp(); } else { let expiry = localStorage.getItem('skr_license_expiry'); if (expiry && parseInt(expiry) > Date.now()) { unlockApp(); } else { document.getElementById('licenseOverlay').style.display = 'flex'; if(currentUser) { document.getElementById('userMobile').value = currentUser; checkUser(); } } } })();
+    function checkUser() { let mobile = document.getElementById('userMobile').value; if (!mobile || mobile.length < 10) { alert("Invalid Number"); return; } if (mobile === MASTER_NUMBER) { let pin = prompt("🔐 Master PIN:"); if (pin === MASTER_PIN) { localStorage.setItem('skr_user_mobile', mobile); unlockApp(); } } else { localStorage.setItem('skr_user_mobile', mobile); document.getElementById('loginBox').classList.add('hidden'); document.getElementById('otpBox').classList.remove('hidden'); } }
+    function requestOTP(dur) { let msg = `License for Quad v13. Mobile: ${localStorage.getItem('skr_user_mobile')}, ID: ${deviceId}`; window.open(`https://wa.me/91${MASTER_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank'); }
+    function verifyOTP() { let input = document.getElementById('otpInput').value; if (input === getSmartCode(deviceId, 1)) { localStorage.setItem('skr_license_expiry', Date.now() + 2592000000); unlockApp(); } else if (input === getSmartCode(deviceId, 3)) { localStorage.setItem('skr_license_expiry', Date.now() + 7776000000); unlockApp(); } else { alert("Invalid OTP"); } }
+    function unlockApp() { document.getElementById('licenseOverlay').style.display = 'none'; }
+    function logoutMaster() { localStorage.removeItem('skr_user_mobile'); location.reload(); }
+    let tapCount = 0; let tapTimer = null;
+    function handleHeaderTap() { if(currentUser !== MASTER_NUMBER) return; tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(()=>tapCount=0, 600); if(tapCount>=5) { document.getElementById('licenseOverlay').style.display='flex'; document.getElementById('loginBox').classList.add('hidden'); document.getElementById('adminPanel').classList.remove('hidden'); } }
+    function generateClientOTP() { let cid = document.getElementById('clientDeviceId').value; document.getElementById('generatedCodeDisplay').innerText = getSmartCode(cid, 1); }
+    function closeAdmin() { document.getElementById('licenseOverlay').style.display = 'none'; }
+
+    /* --- [SHARE LOGIC - VERBATIM + EDITABLE TITLE] --- */
+    let isEditing = false;
+    function openShareReport() {
+        const t = document.getElementById('tEdit'), s = document.getElementById('sEdit'), r = document.getElementById('rEdit'), btn = document.getElementById('shTrigger');
+        if(!isEditing) { 
+            isEditing = true; t.contentEditable = s.contentEditable = r.contentEditable = "true"; t.style.border = "2px dashed yellow"; btn.innerText = "🎯 GENERATE IMAGE"; btn.style.background = "red"; alert("Edit Mode ON: अब आप ब्रांडिंग टेक्स्ट एडिट कर सकते हैं। कार्य पूरा होने पर बटन दोबारा दबाएं।"); return; 
+        }
+        isEditing = false; t.contentEditable = s.contentEditable = r.contentEditable = "false"; t.style.border = "none"; btn.innerText = "📸 SHARE REPORT"; btn.style.background = "#059669";
+        document.getElementById('loader').style.display = 'block';
+        const target = document.getElementById('shareContentWrapper');
+        const tblBox = document.getElementById('tableCaptureArea');
+        const os = tblBox.style.overflowX; tblBox.style.overflowX = 'visible'; 
+        html2canvas(target, { scale: 2, useCORS: true, backgroundColor: "#ffffff" }).then(canvas => {
+            document.getElementById('captureImg').src = canvas.toDataURL('image/jpeg', 0.9);
+            document.getElementById('exportModal').style.display = 'flex';
+            document.getElementById('loader').style.display = 'none';
+            tblBox.style.overflowX = os;
+        });
+    }
+    function downloadReportImage() { let link = document.createElement('a'); link.download = "SKR_Report.jpg"; link.href = document.getElementById('captureImg').src; link.click(); }
+
+    /* --- [CORE LOGIC - 100% VERBATIM LOCK] --- */
+    const cvs = document.getElementById('cvs'), ctx = cvs.getContext('2d');
+    let RoadPos = 'bottom', DiagType = 1, Mode = 'fit', StartDir = 'left', InputIdx = 0;
+    let ShowRoad = true, NorthAng = 0;
+    const InputModes = ['length', 'triangle', 'degree'];
+
+    window.onload = () => { addPlot(true); drawGuide(); };
+
+    cvs.addEventListener('click', (e) => {
+        const rect = cvs.getBoundingClientRect();
+        const sX = cvs.width / rect.width, sY = cvs.height / rect.height;
+        const x = (e.clientX - rect.left) * sX, y = (e.clientY - rect.top) * sY;
+        
+        // Road Toggle Click (Approx coords)
+        let rY = (RoadPos === 'bottom') ? 1100 : 50;
+        if (Math.sqrt((x-1525)**2 + (y-rY)**2) < 50) { ShowRoad = !ShowRoad; drawMain(); return; }
+
+        // North Arrow Click (Moved down to y=260)
+        if (Math.sqrt((x-1500)**2 + (y-260)**2) < 100) { NorthAng = (NorthAng + 45) % 360; drawMain(); return; }
+    });
+
+    function flipRoad() {
+        RoadPos = (RoadPos === 'bottom') ? 'top' : 'bottom';
+        document.getElementById('flipBtn').innerText = `🛣️ ROAD FLIP (${RoadPos.toUpperCase().substring(0,3)})`;
+        drawMain();
+    }
+
+    function toggleInputMode() {
+        InputIdx = (InputIdx + 1) % 3;
+        const m = InputModes[InputIdx];
+        document.getElementById('modeText').innerText = "Input Mode: " + m.toUpperCase().replace('LENGTH','FULL DIAGONAL');
+        document.getElementById('diagSwitch').style.display = m==='length'?'flex':'none';
+        document.getElementById('lenUI').style.display = m==='length'?'block':'none';
+        document.getElementById('triUI').style.display = m==='triangle'?'block':'none';
+        document.getElementById('degUI').style.display = m==='degree'?'block':'none';
+        drawMain();
+    }
+
+    function setDiag(t) { DiagType = t; document.getElementById('diag1').classList.toggle('active', t===1); document.getElementById('diag2').classList.toggle('active', t===2); drawMain(); }
+    function setMode(m) { Mode = m; document.getElementById('mFit').classList.toggle('active', m==='fit'); document.getElementById('mParallel').classList.toggle('active', m==='parallel'); document.getElementById('mRatio').classList.toggle('active', m==='ratio'); drawMain(); }
+    function setDir(d) { StartDir = d; document.getElementById('dLeft').classList.toggle('active', d==='left'); document.getElementById('dRight').classList.toggle('active', d==='right'); drawMain(); }
+
+    function addPlot(init=false) {
+        let n = document.getElementById('plotList').children.length + 1;
+        let div = document.createElement('div'); div.className = 'list-row';
+        div.innerHTML = `
+            <div class="row-main">
+                <b>P${n}</b>
+                <input type="number" class="sub-area" placeholder="Area" oninput="drawMain()" style="flex:1;">
+                <button style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; padding:8px 10px; border-radius:6px; cursor:pointer; font-weight:700; font-size:10px;" onclick="toggleFix(this, 'F')">🔒 Front</button>
+                <button style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:8px 10px; border-radius:6px; cursor:pointer; font-weight:700; font-size:10px;" onclick="toggleFix(this, 'B')">🔒 Back</button>
+                <button onclick="this.closest('.list-row').remove(); drawMain();" style="border:none; background:#eee; border-radius:4px; width:25px; height:25px; cursor:pointer;">✕</button>
+            </div>
+            <div class="fix-wrapper">
+                <div class="row-extra row-extra-F">
+                    <div class="close-fix" onclick="closeFix(this)">✕</div>
+                    <input type="number" class="inp-fix inp-front" placeholder="Fixed Frontage" oninput="drawMain()">
+                </div>
+                <div class="row-extra row-extra-B">
+                    <div class="close-fix" onclick="closeFix(this)">✕</div>
+                    <input type="number" class="inp-fix inp-back" placeholder="Fixed Backside" oninput="drawMain()">
+                </div>
+            </div>`;
+        document.getElementById('plotList').appendChild(div);
+        if(!init) { let inp = div.querySelector('.sub-area'); inp.focus(); div.scrollIntoView({ behavior: 'smooth' }); }
+    }
+    function toggleFix(btn, type) { btn.closest('.list-row').querySelector('.row-extra-' + type).classList.toggle('show'); drawMain(); }
+    function closeFix(btn) { let ex = btn.closest('.row-extra'); ex.classList.remove('show'); ex.querySelector('input').value = ""; drawMain(); }
+
+    function dist(p1, p2) { return Math.sqrt((p1.x-p2.x)**2 + (p1.y-p2.y)**2); }
+    function solveTriangle(a, b, c) { let v = (a*a + b*b - c*c) / (2*a*b); return (v < -1 || v > 1) ? NaN : Math.acos(v); }
+    function polyArea(pts) { let a = 0; for(let i=0; i<pts.length; i++){ let j=(i+1)%pts.length; a += pts[i].x*pts[j].y - pts[j].x*pts[i].y; } return Math.abs(a/2); }
+    function getPt(p1, p2, t) { return { x: p1.x + (p2.x-p1.x)*t, y: p1.y + (p2.y-p1.y)*t }; }
+    function getAng(curr, p1, p2) { let a = dist(curr, p1), b = dist(curr, p2), c = dist(p1, p2); return Math.acos((a*a + b*b - c*c) / (2*a*b)) * 180 / Math.PI; }
+
+    function drawMain() {
+        let A = parseFloat(document.getElementById('sA').value), B = parseFloat(document.getElementById('sB').value), C = parseFloat(document.getElementById('sC').value), D = parseFloat(document.getElementById('sD').value);
+        let Diag = 0, curMode = InputModes[InputIdx], actDiagType = DiagType;
+        if(curMode === 'length') Diag = parseFloat(document.getElementById('sDiag').value);
+        else if(curMode === 'triangle') {
+            let ta = parseFloat(document.getElementById('tA').value), tb = parseFloat(document.getElementById('tB').value), tc = parseFloat(document.getElementById('tC').value);
+            if(ta && tb && tc) {
+                let ang = solveTriangle(ta, tb, tc); let corn = document.getElementById('triCorner').value;
+                if(corn==='BL') { Diag = Math.sqrt(A*A + D*D - 2*A*D*Math.cos(ang)); actDiagType=2; }
+                else if(corn==='BR') { Diag = Math.sqrt(C*C + D*D - 2*C*D*Math.cos(ang)); actDiagType=1; }
+                else if(corn==='TR') { Diag = Math.sqrt(B*B + C*C - 2*B*C*Math.cos(ang)); actDiagType=2; }
+                else if(corn==='TL') { Diag = Math.sqrt(A*A + B*B - 2*A*B*Math.cos(ang)); actDiagType=1; }
+            }
+        } else {
+            let deg = parseFloat(document.getElementById('sDeg').value);
+            if(deg) {
+                let rad = deg * Math.PI / 180; let corn = document.getElementById('degCorner').value;
+                if(corn==='BL') { Diag = Math.sqrt(A*A + D*D - 2*A*D*Math.cos(rad)); actDiagType=2; }
+                else if(corn==='BR') { Diag = Math.sqrt(C*C + D*D - 2*C*D*Math.cos(rad)); actDiagType=1; }
+                else if(corn==='TR') { Diag = Math.sqrt(B*B + C*C - 2*B*C*Math.cos(rad)); actDiagType=2; }
+                else if(corn==='TL') { Diag = Math.sqrt(A*A + B*B - 2*A*B*Math.cos(rad)); actDiagType=1; }
+            }
+        }
+        if(!A || !B || !C || !D || !Diag) { drawGuide(); return; }
+        let P1={x:0,y:0}, P2={x:D,y:0}, P3, P4;
+        if(actDiagType===1) {
+            let a1 = solveTriangle(D, Diag, C); P3 = { x: Diag*Math.cos(a1), y: Diag*Math.sin(a1) };
+            let a2 = solveTriangle(Diag, A, B); P4 = { x: A*Math.cos(a1+a2), y: A*Math.sin(a1+a2) };
+        } else {
+            let a1 = solveTriangle(D, A, Diag); P4 = { x: A*Math.cos(a1), y: A*Math.sin(a1) };
+            let a2 = solveTriangle(Diag, C, B), a3 = solveTriangle(D, Diag, A);
+            let tot = Math.PI - (a3+a2); P3 = { x: P2.x+C*Math.cos(tot), y: P2.y+C*Math.sin(tot) };
+        }
+        const pts = [P1, P2, P3, P4]; let TA = polyArea(pts);
+        document.getElementById('vTotal').innerText = TA.toFixed(2);
+        document.getElementById('vD1').innerText = dist(pts[0], pts[2]).toFixed(2);
+        document.getElementById('vD2').innerText = dist(pts[1], pts[3]).toFixed(2);
+        document.getElementById('vAA').innerText = getAng(pts[0], pts[3], pts[1]).toFixed(1) + "°";
+        document.getElementById('vAB').innerText = getAng(pts[3], pts[0], pts[2]).toFixed(1) + "°";
+        document.getElementById('vAC').innerText = getAng(pts[2], pts[3], pts[1]).toFixed(1) + "°";
+        document.getElementById('vAD').innerText = getAng(pts[1], pts[2], pts[0]).toFixed(1) + "°";
+        cvs.width = 1600; cvs.height = 1200;
+        let mxX = Math.max(...pts.map(p=>p.x)), mnX = Math.min(...pts.map(p=>p.x)), mxY = Math.max(...pts.map(p=>p.y)), mnY = Math.min(...pts.map(p=>p.y));
+        let scale = Math.min(1100/(mxX-mnX), 700/(mxY-mnY));
+        const tr = p => ({ x: 800 + (p.x-(mxX+mnX)/2)*scale, y: 600 - (p.y-(mxY+mnY)/2)*scale });
+        ctx.fillStyle = "white"; ctx.fillRect(0,0,1600,1200);
+        drawRoad(RoadPos==='bottom'?1050:50, 1600);
+        const sP = pts.map(tr);
+        ctx.beginPath(); ctx.moveTo(sP[0].x, sP[0].y); sP.forEach(p=>ctx.lineTo(p.x,p.y)); ctx.closePath();
+        ctx.lineWidth=10; ctx.strokeStyle="#0f172a"; ctx.stroke();
+        ctx.setLineDash([15,15]); ctx.lineWidth=2; ctx.strokeStyle="#94a3b8";
+        ctx.beginPath(); ctx.moveTo(sP[0].x, sP[0].y); ctx.lineTo(sP[2].x, sP[2].y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sP[1].x, sP[1].y); ctx.lineTo(sP[3].x, sP[3].y); ctx.stroke();
+        ctx.setLineDash([]);
+        drawDText("Diag 1: "+dist(P1,P3).toFixed(2), sP[0], sP[2], 0.25);
+        drawDText("Diag 2: "+dist(P2,P4).toFixed(2), sP[1], sP[3], 0.75);
+        for(let i=0; i<4; i++){ let ang=getAng(pts[i], pts[(i+3)%4], pts[(i+1)%4]); drawExtAngle(ang.toFixed(1)+"°", sP[i], {x:800,y:600}); }
+        let topE = StartDir==='left'?{s:pts[3], e:pts[2]}:{s:pts[2], e:pts[3]};
+        let botE = StartDir==='left'?{s:pts[0], e:pts[1]}:{s:pts[1], e:pts[0]};
+        let pT=0, pB=0, used=0, tbody=document.querySelector('#tblData tbody'); tbody.innerHTML="";
+        
+        document.querySelectorAll('.list-row').forEach((row, i) => {
+            let reqA = parseFloat(row.querySelector('.sub-area').value) || 0;
+            let fixF = parseFloat(row.querySelector('.inp-front').value), fixB = parseFloat(row.querySelector('.inp-back').value);
+            let cT, cB;
+            if(fixF && fixB) {
+                let fRatio = (RoadPos==='bottom')? fixF/dist(botE.s, botE.e) : fixF/dist(topE.s, topE.e);
+                let bRatio = (RoadPos==='bottom')? fixB/dist(topE.s, topE.e) : fixB/dist(botE.s, botE.e);
+                cT = pT + (RoadPos==='bottom'?bRatio:fRatio); cB = pB + (RoadPos==='bottom'?fRatio:bRatio);
+                reqA = polyArea([getPt(topE.s,topE.e,pT), getPt(botE.s,botE.e,pB), getPt(botE.s,botE.e,cB), getPt(topE.s,topE.e,cT)]);
+                row.querySelector('.sub-area').value = reqA.toFixed(2);
+            } else if(fixF) {
+                if(RoadPos==='bottom') { cB = pB + (fixF/dist(botE.s, botE.e)); cT = findS(pT,pB,reqA,topE,botE,'top',cB); }
+                else { cT = pT + (fixF/dist(topE.s, topE.e)); cB = findS(pT,pB,reqA,topE,botE,'bot',cT); }
+            } else if(fixB) {
+                if(RoadPos==='bottom') { cT = pT + (fixB/dist(topE.s, topE.e)); cB = findS(pT,pB,reqA,topE,botE,'bot',cT); }
+                else { cB = pB + (fixB/dist(botE.s, botE.e)); cT = findS(pT,pB,reqA,topE,botE,'top',cB); }
+            } else if(Mode==='ratio') {
+                let r = reqA/TA; if(RoadPos==='bottom'){cB=pB+r; cT=findS(pT,pB,reqA,topE,botE,'top',cB);} else {cT=pT+r; cB=findS(pT,pB,reqA,topE,botE,'bot',cT);}
+            } else { let res = findFit(pT,pB,reqA,topE,botE); cT=res.t; cB=res.b; }
+            if(reqA <= 0) return; used += reqA;
+            const ptT=getPt(topE.s,topE.e,cT), ptB=getPt(botE.s,botE.e,cB), ptTP=getPt(topE.s,topE.e,pT), ptBP=getPt(botE.s,botE.e,pB);
+            const spT=tr(ptT), spB=tr(ptB), spTP=tr(ptTP), spBP=tr(ptBP);
+            ctx.beginPath(); ctx.setLineDash([15,10]); ctx.moveTo(spT.x, spT.y); ctx.lineTo(spB.x, spB.y); ctx.strokeStyle="red"; ctx.lineWidth=4; ctx.stroke(); ctx.setLineDash([]);
+            drawCentroidLabel("P"+(i+1), spTP, spBP, spB, spT);
+            let wT=dist(ptTP, ptT), wB=dist(ptBP, ptB), cut=dist(ptT, ptB);
+            drawLbl(wT.toFixed(2), spTP, spT, "green", 45); drawLbl(wB.toFixed(2), spBP, spB, "blue", 45); drawLbl(cut.toFixed(2), spB, spT, "black", 0, true);
+            tbody.innerHTML += `<tr><td>P${i+1}</td><td>${reqA.toFixed(2)}</td><td>${wT.toFixed(2)}</td><td>${wB.toFixed(2)}</td><td>${cut.toFixed(2)}</td><td>${getAng(ptT, ptTP, ptB).toFixed(1)}°</td><td>${getAng(ptB, ptBP, ptT).toFixed(1)}°</td></tr>`;
+            pT=cT; pB=cB;
+        });
+        document.getElementById('vUsed').innerText = used.toFixed(2);
+        let remArea = TA-used; document.getElementById('vRem').innerText = Math.max(0, remArea).toFixed(2);
+        if(remArea > 0.1) {
+            let ptT=getPt(topE.s,topE.e,1), ptB=getPt(botE.s,botE.e,1), ptTP=getPt(topE.s,topE.e,pT), ptBP=getPt(botE.s,botE.e,pB);
+            drawCentroidLabel("Rem", tr(ptTP), tr(ptBP), tr(ptB), tr(ptT));
+            let wT=dist(ptTP, ptT), wB=dist(ptBP, ptB), angT=getAng(ptT, ptTP, ptB), angB=getAng(ptB, ptBP, ptT);
+            tbody.innerHTML += `<tr><td>Rem</td><td>${remArea.toFixed(2)}</td><td>${wT.toFixed(2)}</td><td>${wB.toFixed(2)}</td><td>${dist(ptT, ptB).toFixed(2)}</td><td>${angT.toFixed(1)}°</td><td>${angB.toFixed(1)}°</td></tr>`;
+            drawLbl(wT.toFixed(2), tr(ptTP), tr(ptT), "green", 45); drawLbl(wB.toFixed(2), tr(ptBP), tr(ptB), "blue", 45);
+        }
+        drawLbl(D, sP[0], sP[1], "#ef4444", 75); drawLbl(C, sP[1], sP[2], "#0369a1", 75); drawLbl(B, sP[2], sP[3], "#0369a1", 75); drawLbl(A, sP[3], sP[0], "#0369a1", 75); 
+        if(InputModes[InputIdx]==='triangle') drawTriHint(sP); if(InputModes[InputIdx]==='degree') drawDegHint(sP);
+        drawNorth();
+    }
+
+    function drawNorth() {
+        const x = 1500, y = 260;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(NorthAng * Math.PI/180);
+        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(-15, 10); ctx.lineTo(0, 0); ctx.lineTo(15, 10); ctx.closePath();
+        ctx.fillStyle = "#ef4444"; ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#1e293b"; ctx.font = "bold 24px Arial"; ctx.textAlign="center"; ctx.fillText("N", 0, -50);
+        ctx.restore();
+    }
+
+    /* --- [THE VITAL VISUAL FUNCTIONS - VERBATIM LOCK] --- */
+    function drawExtAngle(txt, origin, centroid) { let dx = origin.x - centroid.x, dy = origin.y - centroid.y, d = Math.sqrt(dx*dx+dy*dy), px = origin.x + (dx/d)*75, py = origin.y + (dy/d)*75; ctx.fillStyle = "#1e293b"; ctx.fillRect(px-25, py-15, 50, 30); ctx.fillStyle = "white"; ctx.font = "bold 14px Arial"; ctx.textAlign="center"; ctx.fillText(txt, px, py+7); }
+    function drawDText(txt, p1, p2, ratio) { let x = p1.x + (p2.x - p1.x) * ratio, y = p1.y + (p2.y - p1.y) * ratio; ctx.fillStyle = "rgba(15, 23, 42, 0.7)"; ctx.font = "bold 18px Arial"; ctx.textAlign="center"; ctx.fillText(txt, x, y); }
+    function drawCentroidLabel(txt, p1, p2, p3, p4) { ctx.fillStyle = "rgba(0,0,0,0.4)"; ctx.font = "bold 32px Arial"; ctx.textAlign="center"; ctx.fillText(txt, (p1.x+p2.x+p3.x+p4.x)/4, (p1.y+p2.y+p3.y+p4.y)/4); }
+    function drawTriHint(sP) { let corn = document.getElementById('triCorner').value, origin = corn==='BL'?sP[0]:corn==='BR'?sP[1]:corn==='TR'?sP[2]:sP[3], p1 = corn==='BL'?sP[1]:corn==='BR'?sP[2]:corn==='TR'?sP[3]:sP[0], p2 = corn==='BL'?sP[3]:corn==='BR'?sP[0]:corn==='TR'?sP[1]:sP[2], ta = parseFloat(document.getElementById('tA').value) || 5, tb = parseFloat(document.getElementById('tB').value) || 5, maxVal = Math.max(ta, tb), pt1 = getPt(origin, p1, 0.25 * (ta/maxVal)), pt2 = getPt(origin, p2, 0.25 * (tb/maxVal)); ctx.fillStyle="rgba(249, 115, 22, 0.4)"; ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.lineTo(pt1.x, pt1.y); ctx.lineTo(pt2.x, pt2.y); ctx.closePath(); ctx.fill(); ctx.strokeStyle="#f97316"; ctx.lineWidth=3; ctx.stroke(); ctx.fillStyle="black"; ctx.font="bold 16px Arial"; ctx.fillText("a",(origin.x+pt1.x)/2,(origin.y+pt1.y)/2); ctx.fillText("b",(origin.x+pt2.x)/2,(origin.y+pt2.y)/2); ctx.fillText("c",(pt1.x+pt2.x)/2,(pt1.y+pt2.y)/2); }
+    function drawDegHint(sP) { let corn = document.getElementById('degCorner').value, origin = corn==='BL'?sP[0]:corn==='BR'?sP[1]:corn==='TR'?sP[2]:sP[3]; ctx.strokeStyle="#f97316"; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(origin.x, origin.y, 60, 0, Math.PI*2); ctx.stroke(); ctx.fillStyle="#b45309"; ctx.font="bold 18px Arial"; ctx.fillText("∠", origin.x, origin.y-10); }
+    function drawLbl(txt, p1, p2, col, offset, bg=false) { let mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, ang = Math.atan2(p2.y - p1.y, p2.x - p1.x), posX = mx + Math.cos(ang+1.57)*offset, posY = my + Math.sin(ang+1.57)*offset; ctx.save(); ctx.translate(posX, posY); ctx.rotate(ang); if (Math.abs(ang) > 1.57) ctx.rotate(Math.PI); if(bg){ ctx.fillStyle="rgba(255,255,255,0.85)"; let w=ctx.measureText(txt).width+6; ctx.fillRect(-w/2,-12,w,24); } ctx.fillStyle = col; ctx.font = "bold 20px Arial"; ctx.textAlign = "center"; ctx.fillText(txt.toString(), 0, 7); ctx.restore(); }
+    function drawRoad(y,w){ 
+        if(ShowRoad) { ctx.fillStyle="#1e293b"; ctx.fillRect(0,y,w,100); ctx.fillStyle="white"; ctx.font="bold 40px Arial"; ctx.textAlign="center"; ctx.fillText("ROAD",w/2,y+65); }
+        // Road Toggle Button on Right
+        ctx.beginPath(); ctx.arc(1525, y+50, 30, 0, Math.PI*2); ctx.fillStyle = ShowRoad ? "#22c55e" : "#ef4444"; ctx.fill(); ctx.strokeStyle="white"; ctx.lineWidth=3; ctx.stroke();
+    }
+    function drawGuide() { 
+        cvs.width = 1600; cvs.height = 1200; ctx.fillStyle = "white"; ctx.fillRect(0,0,1600,1200); drawRoad(RoadPos==='bottom'?1050:50, 1600);
+        let p1={x:400,y:900}, p2={x:1200,y:900}, p3={x:1100,y:400}, p4={x:500,y:400}; if(RoadPos==='top') { p1.y+=100; p2.y+=100; p3.y+=100; p4.y+=100; }
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.closePath(); ctx.lineWidth=5; ctx.strokeStyle="#cbd5e1"; ctx.stroke();
+        ctx.setLineDash([15,15]); ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p3.x, p3.y); ctx.moveTo(p2.x, p2.y); ctx.lineTo(p4.x, p4.y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle="#64748b"; ctx.font="bold 25px Arial"; ctx.textAlign="center";
+        ctx.fillText("SIDE B (TOP)", 800, p4.y-30); ctx.fillText("SIDE D (BOTTOM)", 800, p1.y+40); ctx.fillText("SIDE A (LEFT)", p1.x-100, 650); ctx.fillText("SIDE C (RIGHT)", p2.x+100, 650);
+        ctx.fillText("Diag 1 (↙ to ↗)", 650, 750); ctx.fillText("Diag 2 (↖ to ↘)", 950, 750);
+        if(InputModes[InputIdx]==='triangle') drawTriHint([p1,p2,p3,p4]); if(InputModes[InputIdx]==='degree') drawDegHint([p1,p2,p3,p4]);
+        ctx.fillStyle="#94a3b8"; ctx.font="bold 50px Arial"; ctx.fillText("ENTER DATA TO BEGIN", 800, 650);
+        drawNorth();
+    }
+    function findS(pT,pB,target,top,bot,side,fixed) { let low=(side==='top'?pT:pB), high=1, mid; for(let i=0; i<40; i++){ mid=(low+high)/2; let a=polyArea([getPt(top.s,top.e,pT), getPt(bot.s,bot.e,pB), getPt(bot.s,bot.e,side==='top'?fixed:mid), getPt(top.s,top.e,side==='top'?mid:fixed)]); if(a<target) low=mid; else high=mid; } return mid; }
+    function findFit(pT,pB,target,top,bot) { let low=0, high=1, mid; for(let i=0; i<40; i++){ mid=(low+high)/2; let a=polyArea([getPt(top.s,top.e,pT), getPt(bot.s,bot.e,pB), getPt(bot.s,bot.e,pB+mid), getPt(top.s,top.e,pT+mid)]); if(a<target) low=mid; else high=mid; } return {t:pT+mid, b:pB+mid}; }
+</script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</body>
+</html>
